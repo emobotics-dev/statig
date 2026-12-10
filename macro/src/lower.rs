@@ -1,8 +1,8 @@
 use indexmap::IndexMap;
 use std::ops::Deref;
 
+use crate::abort::abort;
 use proc_macro2::Span;
-use proc_macro_error2::abort;
 
 use syn::parse::Parser;
 use syn::{parse_quote, ExprClosure, FieldValue};

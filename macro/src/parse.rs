@@ -1,5 +1,5 @@
+use crate::abort::abort;
 use proc_macro2::TokenStream;
-use proc_macro_error2::abort;
 use syn::{parse::Parser, punctuated::Punctuated, Item, ItemImpl, Meta, Token};
 
 pub fn parse_args(args: TokenStream) -> Vec<Meta> {

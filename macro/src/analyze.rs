@@ -1,6 +1,6 @@
 use indexmap::IndexMap;
 
-use proc_macro_error2::abort;
+use crate::abort::abort;
 use syn::parse::Parser;
 use syn::parse_quote;
 use syn::punctuated::Punctuated;

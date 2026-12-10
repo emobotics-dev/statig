@@ -3,8 +3,8 @@ extern crate quote;
 extern crate syn;
 
 use proc_macro::TokenStream;
-use proc_macro_error2::proc_macro_error;
 
+mod abort;
 mod analyze;
 mod codegen;
 mod lower;
@@ -20,15 +20,17 @@ const SUPERSTATE_LIFETIME: &str = "'sub";
 const EVENT_LIFETIME: &str = "'event";
 const CONTEXT_LIFETIME: &str = "'context";
 
-#[proc_macro_error]
 #[proc_macro_attribute]
 pub fn state_machine(args: TokenStream, input: TokenStream) -> TokenStream {
-    let attribute_args = parse_args(args.into());
-    let item_impl = parse_input(input.into());
-    let model = analyze(attribute_args, item_impl);
-    let ir = lower(&model);
-    let rust = codegen(ir);
-    rust.into()
+    let (args, input) = (args.into(), input.into());
+    abort::catch(move || {
+        let attribute_args = parse_args(args);
+        let item_impl = parse_input(input);
+        let model = analyze(attribute_args, item_impl);
+        let ir = lower(&model);
+        codegen(ir)
+    })
+    .into()
 }
 
 #[proc_macro_attribute]
